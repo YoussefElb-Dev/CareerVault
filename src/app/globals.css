@@ -1,26 +1,173 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ============================================================
+   CareerVault — Black Financial Terminal design system
+   ============================================================ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-card: var(--card);
+  --color-elevated: var(--elevated);
+  --color-hover: var(--hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-muted: var(--muted);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-info: var(--info);
+  --color-warning: var(--warning);
+
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  /* Dark (flagship) */
+  --bg: #080a0b;
+  --bg-secondary: #0d1012;
+  --card: #111416;
+  --elevated: #15191c;
+  --hover: #1a1f23;
+  --border: #24292d;
+  --border-strong: #2e3439;
+  --text: #f4f4f2;
+  --text-secondary: #9ea3a8;
+  --muted: #686e73;
+  --gold: #d5ae57;
+  --gold-bright: #e5c36e;
+  --positive: #48b982;
+  --negative: #d86464;
+  --info: #5e8ec9;
+  --warning: #d5ae57;
+}
+
+[data-theme="light"] {
+  --bg: #f7f7f5;
+  --bg-secondary: #efefec;
+  --card: #ffffff;
+  --elevated: #fbfbf9;
+  --hover: #f0f0ec;
+  --border: #e2e2dc;
+  --border-strong: #c9c9c2;
+  --text: #16181a;
+  --text-secondary: #5a6066;
+  --muted: #8a9096;
+  --gold: #a07d2e;
+  --gold-bright: #8a6a24;
+  --positive: #1e7d4f;
+  --negative: #b23a3a;
+  --info: #3d6da0;
+  --warning: #a07d2e;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  color-scheme: dark;
+}
+html[data-theme="light"] {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(213, 174, 87, 0.25);
+}
+
+/* Focus discipline: thin, gold, consistent */
+:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 1px;
+}
+
+/* Scrollbars: thin, terminal-like */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 0;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Utility layers ------------------------------------------- */
+
+/* Data numerals: tabular, mono-tinged — the terminal signature */
+.num {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Section micro-labels: uppercase, tracked, muted */
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Dense data surface */
+.cell {
+  border-bottom: 1px solid var(--border);
+  padding: 7px 12px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Keyboard hint chip */
+.kbd {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 10px;
+  line-height: 1;
+  padding: 3px 5px;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  color: var(--muted);
+  background: var(--card);
+}
+
+/* Reduced motion contract */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
 }
